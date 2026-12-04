@@ -22,12 +22,6 @@ export function normalizeCenterLoginId(loginIdOrEmail: string): string {
   return trimmed;
 }
 
-export const LOGIN_ACCOUNTS = {
-  admin: { loginId: "grabon", password: "wkaqhek2222", label: "관리자 (ONCLE+GRABIT)" },
-  oncle: { loginId: "oncle", password: "oncle", label: "ONCLE" },
-  grabit: { loginId: "grabit", password: "grabit", label: "GRABIT" },
-} as const;
-
 export function loginIdFromEmail(email: string | undefined | null): string {
   if (!email) return "";
   const at = email.indexOf("@");

@@ -1,4 +1,4 @@
--- Default staff account: login id grabit / password grabit
+-- Default staff account: login id grabit (password not stored)
 -- Supabase sign-in email: grabit@oncle.local
 -- Role: staff on GRABIT only (re-run safe: upserts password + roles)
 
@@ -8,7 +8,7 @@ do $$
 declare
   v_user_id uuid := '22222222-2222-2222-2222-222222222202';
   v_email text := 'grabit@oncle.local';
-  v_password text := 'grabit';
+  v_password text := 'CHANGE_ME';
 begin
   insert into auth.users (
     id,

@@ -1,5 +1,5 @@
 # Re-apply default login accounts on Supabase, then launch the desktop app.
-# Admin: grabon / wkaqhek2222  |  ONCLE staff: oncle / oncle  |  GRABIT staff: grabit / grabit
+# Login accounts: grabon / oncle / grabit (passwords are not stored in this repository)
 #
 # Option A (recommended): Supabase Dashboard > SQL Editor
 #   Paste and run: supabase/migrations/20250101000010_reapply_default_accounts.sql

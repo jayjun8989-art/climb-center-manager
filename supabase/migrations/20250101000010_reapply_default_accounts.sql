@@ -1,7 +1,7 @@
 -- Re-apply default login accounts (safe to run repeatedly in Supabase SQL Editor).
--- Admin: grabon / wkaqhek2222
--- ONCLE staff: oncle / oncle
--- GRABIT staff: grabit / grabit
+-- Admin: grabon / CHANGE_ME
+-- ONCLE staff: oncle / (password not stored)
+-- GRABIT staff: grabit / (password not stored)
 
 create extension if not exists pgcrypto;
 
@@ -16,7 +16,7 @@ begin
         (
           '22222222-2222-2222-2222-222222222201'::uuid,
           'grabon@oncle.local',
-          'wkaqhek2222',
+          'CHANGE_ME',
           '{"login_id":"grabon","display_name":"Admin"}'::jsonb,
           'Admin'
         ),
@@ -147,7 +147,7 @@ where email = 'grabit@oncle.local'
 update auth.users
 set
   email = 'grabon@oncle.local',
-  encrypted_password = crypt('wkaqhek2222', gen_salt('bf')),
+  encrypted_password = crypt('CHANGE_ME', gen_salt('bf')),
   raw_user_meta_data = '{"login_id":"grabon","display_name":"Admin"}'::jsonb,
   email_confirmed_at = coalesce(email_confirmed_at, now()),
   updated_at = now()
@@ -156,7 +156,7 @@ where id = '22222222-2222-2222-2222-222222222201';
 update auth.users
 set
   email = 'oncle@oncle.local',
-  encrypted_password = crypt('oncle', gen_salt('bf')),
+  encrypted_password = crypt('CHANGE_ME', gen_salt('bf')),
   raw_user_meta_data = '{"login_id":"oncle","display_name":"ONCLE Staff"}'::jsonb,
   email_confirmed_at = coalesce(email_confirmed_at, now()),
   updated_at = now()
@@ -165,7 +165,7 @@ where id = '22222222-2222-2222-2222-222222222203';
 update auth.users
 set
   email = 'grabit@oncle.local',
-  encrypted_password = crypt('grabit', gen_salt('bf')),
+  encrypted_password = crypt('CHANGE_ME', gen_salt('bf')),
   raw_user_meta_data = '{"login_id":"grabit","display_name":"GRABIT Staff"}'::jsonb,
   email_confirmed_at = coalesce(email_confirmed_at, now()),
   updated_at = now()

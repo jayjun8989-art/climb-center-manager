@@ -19,9 +19,9 @@ if (-not $SupabaseUrl -or -not $AnonKey) {
 }
 
 $accounts = @(
-  @{ Id = "grabon"; Password = "wkaqhek2222"; Label = "Admin" },
-  @{ Id = "oncle"; Password = "oncle"; Label = "ONCLE staff" },
-  @{ Id = "grabit"; Password = "grabit"; Label = "GRABIT staff" }
+  @{ Id = "grabon"; Password = $env:GRABON_PW_ADMIN; Label = "Admin" },
+  @{ Id = "oncle"; Password = $env:GRABON_PW_ONCLE; Label = "ONCLE staff" },
+  @{ Id = "grabit"; Password = $env:GRABON_PW_GRABIT; Label = "GRABIT staff" }
 )
 
 Write-Host "Testing logins against $SupabaseUrl"

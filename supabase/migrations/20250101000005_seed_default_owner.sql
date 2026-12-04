@@ -1,4 +1,4 @@
--- Default owner account: login id oncle / password wkaqhek2222
+-- Default owner account: login id oncle / password CHANGE_ME
 -- Supabase sign-in email: oncle@oncle.local
 -- Change credentials in app: Settings (Owner) after first login.
 -- Note: confirmed_at is a generated column � set email_confirmed_at only.
@@ -9,7 +9,7 @@ do $$
 declare
   v_user_id uuid := '22222222-2222-2222-2222-222222222201';
   v_email text := 'oncle@oncle.local';
-  v_password text := 'wkaqhek2222';
+  v_password text := 'CHANGE_ME';
 begin
   insert into auth.users (
     id,

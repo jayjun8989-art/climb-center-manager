@@ -1,10 +1,10 @@
--- Admin password: grabon / wkaqhek2222 (safe to run repeatedly)
+-- Admin password: grabon / CHANGE_ME (safe to run repeatedly)
 
 create extension if not exists pgcrypto;
 
 update auth.users
 set
-  encrypted_password = crypt('wkaqhek2222', gen_salt('bf')),
+  encrypted_password = crypt('CHANGE_ME', gen_salt('bf')),
   email = 'grabon@oncle.local',
   raw_user_meta_data = '{"login_id":"grabon","display_name":"Admin"}'::jsonb,
   email_confirmed_at = coalesce(email_confirmed_at, now()),
