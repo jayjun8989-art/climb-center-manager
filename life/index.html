@@ -23,7 +23,31 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/climb-center-manager/life/favicon.ico"/><link rel="manifest" href="/climb-center-manager/life/manifest.webmanifest"><link rel="apple-touch-icon" href="/climb-center-manager/life/icon-192.png"><meta name="theme-color" content="#161b26"><style>input,textarea{font-size:16px!important}html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><script>document.addEventListener("focusin",function(e){var t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))setTimeout(function(){t.scrollIntoView({block:"center",behavior:"smooth"})},350)})</script></head>
+  <link rel="icon" href="/climb-center-manager/life/favicon.ico"/><link rel="manifest" href="/climb-center-manager/life/manifest.webmanifest"><link rel="apple-touch-icon" href="/climb-center-manager/life/icon-192.png"><meta name="theme-color" content="#161b26"><style>input,textarea{font-size:16px!important}html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><style>html{height:100%;overflow:hidden;touch-action:pan-x pan-y}body{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;overscroll-behavior:none}</style><script>(() => {
+let sx = 0, sy = 0;
+const canScroll = (el, dx, dy) => {
+for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+const st = getComputedStyle(el);
+if (Math.abs(dy) >= Math.abs(dx)) {
+if (/auto|scroll/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1
+&& ((dy > 0 && el.scrollTop > 0) || (dy < 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1))) return true;
+} else if (/auto|scroll/.test(st.overflowX) && el.scrollWidth > el.clientWidth + 1
+&& ((dx > 0 && el.scrollLeft > 0) || (dx < 0 && el.scrollLeft + el.clientWidth < el.scrollWidth - 1))) return true;
+}
+return false;
+};
+document.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchmove', (e) => {
+if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }
+const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+sx = t.clientX; sy = t.clientY;
+const el = e.target;
+if (el === document.activeElement && /INPUT|TEXTAREA/.test(el.tagName)) return;
+if (e.cancelable && !canScroll(el, dx, dy)) e.preventDefault();
+}, { passive: false });
+for (const n of ['gesturestart', 'gesturechange']) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
+document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 100));
+})();</script></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -32,6 +56,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/climb-center-manager/life/_expo/static/js/web/index-6ede3f5e3faccbd04f0cba9bd9931ff7.js" defer></script>
+  <script src="/climb-center-manager/life/_expo/static/js/web/index-47b1c11edecf53300a28b81d7c9424d1.js" defer></script>
 </body>
 </html>
